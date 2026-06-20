@@ -99,6 +99,13 @@
             <version>3.5.12</version>
         </dependency>
 
+        <!-- MyBatis-Plus JSqlParser (3.5.9+ 分页插件拆出到此模块) -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-jsqlparser</artifactId>
+            <version>3.5.12</version>
+        </dependency>
+
         <!-- HikariCP 连接池 (Spring Boot 默认内置，显式声明版本) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

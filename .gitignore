@@ -1,0 +1,65 @@
+# ==================== Maven ====================
+target/
+
+# ==================== IDE ====================
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Eclipse
+.project
+.classpath
+.settings/
+bin/
+
+# VS Code
+.vscode/
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ==================== OS ====================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+
+# ==================== 日志 ====================
+*.log
+logs/
+
+# ==================== 编译产物 ====================
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# ==================== 临时文件 ====================
+*.swp
+*.swo
+*.bak
+*.tmp
+*.temp
+*.pid
+
+# ==================== 敏感配置 ====================
+# 保留模板，忽略本地实际配置
+application-local.yml
+application-local.properties
