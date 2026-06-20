@@ -1,0 +1,85 @@
+spring:
+  application:
+    name: spring-ai-alibaba-demo
+
+  ai:
+    dashscope:
+      # 阿里云百炼平台 API Key
+      # 申请地址: https://bailian.console.aliyun.com/
+      # 也可通过环境变量 SPRING_AI_DASHSCOPE_API_KEY 设置
+      api-key: ${SPRING_AI_DASHSCOPE_API_KEY:your-api-key-here}
+      chat:
+        options:
+          # 默认模型: qwen-max / qwen-plus / qwen-turbo / qwen-long
+          model: qwen-max
+          # 最大 Token 数
+          max-tokens: 2048
+          # 温度 (0.0 ~ 2.0, 越高越随机)
+          temperature: 0.7
+
+  # ==================== MySQL 数据源 ====================
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 格式: jdbc:mysql://host:port/database?参数
+    url: jdbc:mysql://127.0.0.1:3306/your_database?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: root
+    password: your_password
+    # HikariCP 连接池配置
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      connection-test-query: SELECT 1
+
+  # ==================== Redis ====================
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:                    # 无密码留空，有密码填写此处
+      database: 0                  # 默认 DB 0
+      timeout: 5000ms              # 连接超时
+      lettuce:
+        pool:
+          min-idle: 2
+          max-idle: 8
+          max-active: 16
+          max-wait: -1ms           # -1 表示无限等待
+
+# ==================== MyBatis-Plus ====================
+mybatis-plus:
+  # mapper xml 文件路径
+  mapper-locations: classpath*:mapper/**/*Mapper.xml
+  # 实体类包路径 (用于别名)
+  type-aliases-package: com.example.ai.entity
+  configuration:
+    # 开启驼峰命名转换
+    map-underscore-to-camel-case: true
+    # 日志实现 (开发时打印 SQL，生产可关闭)
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      # 主键策略: AUTO=数据库自增, ASSIGN_ID=雪花ID
+      id-type: AUTO
+      # 逻辑删除字段名
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+logging:
+  level:
+    root: INFO
+    com.example.ai: DEBUG
+    org.springframework.ai: INFO
+    # MyBatis-Plus SQL 日志 (生产环境建议改为 WARN)
+    com.example.ai.mapper: DEBUG
